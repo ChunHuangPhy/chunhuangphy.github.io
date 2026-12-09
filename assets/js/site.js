@@ -491,17 +491,20 @@
     if (!root) return;
     var search = root.querySelector("[data-publication-search]");
     var year = root.querySelector("[data-publication-year]");
+    var role = root.querySelector("[data-publication-role]");
     var items = Array.prototype.slice.call(root.querySelectorAll(".publication-item"));
     var count = root.querySelector("[data-publication-count]");
 
     function applyFilters() {
       var query = search.value.trim().toLowerCase();
       var selectedYear = year.value;
+      var selectedRole = role.value;
       var visible = 0;
       items.forEach(function (item) {
         var matchesSearch = !query || item.getAttribute("data-search").indexOf(query) !== -1;
         var matchesYear = !selectedYear || item.getAttribute("data-year") === selectedYear;
-        item.hidden = !(matchesSearch && matchesYear);
+        var matchesRole = !selectedRole || item.getAttribute("data-role") === selectedRole;
+        item.hidden = !(matchesSearch && matchesYear && matchesRole);
         if (!item.hidden) visible += 1;
       });
       count.textContent = visible + (visible === 1 ? " publication" : " publications");
@@ -509,6 +512,7 @@
 
     search.addEventListener("input", applyFilters);
     year.addEventListener("change", applyFilters);
+    role.addEventListener("change", applyFilters);
   }
 
   window.PulseProfileModel = Object.freeze({

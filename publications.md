@@ -27,13 +27,21 @@ slug: publications
         {% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
       </select>
     </label>
+    <label>Role
+      <select data-publication-role>
+        <option value="">All roles</option>
+        <option value="first author">First author</option>
+        <option value="mentored">Mentored student-led</option>
+        <option value="collaborative">Collaborative</option>
+      </select>
+    </label>
   </div>
   <p class="publication-count" data-publication-count aria-live="polite">{{ site.data.publications | size }} publications</p>
 
   <div class="publication-list">
     {% assign papers = site.data.publications | sort: 'year' | reverse %}
     {% for paper in papers %}
-    <article class="publication-item" data-year="{{ paper.year }}" data-search="{{ paper.title | downcase | escape }}">
+    <article class="publication-item" data-year="{{ paper.year }}" data-role="{{ paper.role | downcase }}" data-search="{{ paper.title | downcase | escape }}">
       <span class="publication-year">{{ paper.year }}</span>
       <div>
         <h2><a href="{{ paper.url }}">{{ paper.title }}</a></h2>
