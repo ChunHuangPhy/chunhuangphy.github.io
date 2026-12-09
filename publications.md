@@ -39,7 +39,8 @@ slug: publications
   <p class="publication-count" data-publication-count aria-live="polite">{{ site.data.publications | size }} publications</p>
 
   <div class="publication-list">
-    {% assign papers = site.data.publications | sort: 'year' | reverse %}
+    {% for year in years %}
+    {% assign papers = site.data.publications | where: 'year', year %}
     {% for paper in papers %}
     <article class="publication-item" data-year="{{ paper.year }}" data-role="{{ paper.role | downcase }}" data-search="{{ paper.title | downcase | escape }}">
       <span class="publication-year">{{ paper.year }}</span>
@@ -47,6 +48,7 @@ slug: publications
         <h2><a href="{{ paper.url }}">{{ paper.title }}</a></h2>
       </div>
     </article>
+    {% endfor %}
     {% endfor %}
   </div>
 </section>
