@@ -491,17 +491,28 @@
     if (!root) return;
     var search = root.querySelector("[data-publication-search]");
     var year = root.querySelector("[data-publication-year]");
-    var role = root.querySelector("[data-publication-role]");
+    var controls = root.querySelector(".publication-tools");
     var items = Array.prototype.slice.call(root.querySelectorAll(".publication-item"));
     var count = root.querySelector("[data-publication-count]");
 
+    function normalize(text) {
+      return text.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+    }
+
+    var searchTexts = items.map(function (item) {
+      return normalize(item.getAttribute("data-search"));
+    });
+
     function applyFilters() {
-      var query = search.value.trim().toLowerCase();
+      var terms = normalize(search.value).split(/\s+/);
       var selectedYear = year.value;
-      var selectedRole = role.value;
+      var selectedRole = controls.querySelector('[name="publication-role"]:checked').value;
       var visible = 0;
-      items.forEach(function (item) {
-        var matchesSearch = !query || item.getAttribute("data-search").indexOf(query) !== -1;
+      items.forEach(function (item, index) {
+        var matchesSearch = terms.every(function (term) {
+          return searchTexts[index].indexOf(term) !== -1;
+        });
         var matchesYear = !selectedYear || item.getAttribute("data-year") === selectedYear;
         var matchesRole = !selectedRole || item.getAttribute("data-role") === selectedRole;
         item.hidden = !(matchesSearch && matchesYear && matchesRole);
@@ -510,9 +521,10 @@
       count.textContent = visible + (visible === 1 ? " publication" : " publications");
     }
 
-    search.addEventListener("input", applyFilters);
-    year.addEventListener("change", applyFilters);
-    role.addEventListener("change", applyFilters);
+    controls.addEventListener("input", applyFilters);
+    controls.addEventListener("change", applyFilters);
+    window.addEventListener("pageshow", applyFilters);
+    applyFilters();
   }
 
   window.PulseProfileModel = Object.freeze({

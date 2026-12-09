@@ -18,7 +18,7 @@ slug: publications
 <section class="shell" data-publications>
   <div class="publication-tools">
     <label>Search
-      <input type="search" data-publication-search placeholder="Search by title" autocomplete="off">
+      <input type="search" data-publication-search placeholder="Title, author, DOI or arXiv ID" autocomplete="off">
     </label>
     <label>Year
       <select data-publication-year>
@@ -27,14 +27,13 @@ slug: publications
         {% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
       </select>
     </label>
-    <label>Role
-      <select data-publication-role>
-        <option value="">All roles</option>
-        <option value="first author">First author</option>
-        <option value="mentored">Mentored student-led</option>
-        <option value="collaborative">Collaborative</option>
-      </select>
-    </label>
+    <fieldset class="publication-roles">
+      <legend>Role</legend>
+      <label><input type="radio" name="publication-role" value="" checked> All roles</label>
+      <label><input type="radio" name="publication-role" value="first author"> First author</label>
+      <label><input type="radio" name="publication-role" value="mentored"> Mentored student-led</label>
+      <label><input type="radio" name="publication-role" value="collaborative"> Collaborative</label>
+    </fieldset>
   </div>
   <p class="publication-count" data-publication-count aria-live="polite">{{ site.data.publications | size }} publications</p>
 
@@ -42,7 +41,7 @@ slug: publications
     {% for year in years %}
     {% assign papers = site.data.publications | where: 'year', year %}
     {% for paper in papers %}
-    <article class="publication-item" data-year="{{ paper.year }}" data-role="{{ paper.role | downcase }}" data-search="{{ paper.title | downcase | escape }}">
+    <article class="publication-item" data-year="{{ paper.year }}" data-role="{{ paper.role | downcase }}" data-search="{{ paper.title | append: ' ' | append: paper.authors | append: ' ' | append: paper.url | escape }}">
       <span class="publication-year">{{ paper.year }}</span>
       <div>
         <h2><a href="{{ paper.url }}">{{ paper.title }}</a></h2>

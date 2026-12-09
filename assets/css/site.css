@@ -108,10 +108,14 @@ main > article { width: min(760px, calc(100% - 2.5rem)); margin-inline: auto; pa
 .sim-readout strong { color: var(--navy); font-variant-numeric: tabular-nums; }
 .method-note { max-width: 850px; margin-top: 1.1rem; color: var(--muted); font-size: .74rem; }
 
-.publication-tools { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(10rem, 1fr)); gap: .8rem; max-width: 62rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+.publication-tools { display: grid; grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr); gap: .8rem; max-width: 46rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
 .publication-tools label { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .publication-tools input, .publication-tools select { width: 100%; min-height: 42px; margin-top: .35rem; padding: .45rem .55rem; border: 1px solid var(--line); border-radius: 0; background: #fff; color: var(--ink); font: inherit; font-size: .82rem; }
 .publication-count { margin: 1.05rem 0 0; color: var(--muted); font-size: .78rem; }
+.publication-roles { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin: 0; padding: 0; border: 0; }
+.publication-roles legend { color: var(--muted); font-size: .7rem; font-weight: 700; text-transform: uppercase; }
+.publication-roles label { display: inline-flex; align-items: center; gap: .35rem; min-height: 36px; font-size: .85rem; text-transform: none; letter-spacing: normal; cursor: pointer; }
+.publication-roles input[type="radio"] { width: 1rem; height: 1rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--accent); }
 .publication-list { padding-bottom: 5rem; }
 .publication-item { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 1.4rem; padding: 1.45rem 0; border-bottom: 1px solid var(--line); }
 .publication-item[hidden] { display: none; }
